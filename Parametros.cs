@@ -12,5 +12,11 @@ namespace MofRoboReport
         public string? AlmacenReportes { get; set; }
         public string? NombreRDL { get; set; }
         public string? ApiKey { get; set; }
+        public string? FolderId { get; set; }
+        public string? Signature { get; set; }
+        public string? SignatureArea { get; set; }
+        public string? AllowDisagrement { get; set; } = "false";
+        public string? SendNotification { get; set; } = "true";
+        public bool GenerarLog { get; set; } = true;
     }
 }

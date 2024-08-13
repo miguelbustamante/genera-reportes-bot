@@ -40,7 +40,7 @@ if (config != null)
 
     foreach (var exp in expedientes)
     {
-        
+        var fName = $"{exp.EdpCodigoAlternativo} - {exp.EdpCodigoPlanilla} - {exp.EdpCodtpl}";
         var fileName = $"{exp.EdpCodigoAlternativo} - {exp.EdpCodigoPlanilla} - {exp.EdpCodtpl}.pdf";
         var pathFile = $"{parametros.AlmacenReportes}\\{fileName}";
 
@@ -54,7 +54,7 @@ if (config != null)
                 report.DataSources.Add(new ReportDataSource("DataSet1", userList));
                 var result = report.Render("PDF");
 
-                string url = $"https://api-prod.humand.co/public/api/v1/users/{exp.EdpCodigoAlternativo}/documents/files";
+                string url = "https://api-prod.humand.co/public/api/v1/users/alejandra.gomez@humand.co/documents/files";
                 string filePath = pathFile;
                 string authorizationToken = parametros.ApiKey ?? "";
 
@@ -67,15 +67,18 @@ if (config != null)
                 // Adding file
                 var fileContent = new ByteArrayContent(result);
                 fileContent.Headers.ContentType = MediaTypeHeaderValue.Parse("application/pdf");
-                form.Add(fileContent, "file", Path.GetFileName(filePath));
+                form.Add(fileContent, "file", Uri.EscapeDataString(Path.GetFileName(filePath)));
 
                 // Adding other form fields
-                form.Add(new StringContent("1"), "folderId");
-                form.Add(new StringContent("test"), "name");
-                form.Add(new StringContent(string.Empty), "sendNotification");
-                form.Add(new StringContent("SIGNATURE_NOT_NEEDED"), "signatureStatus");
-                form.Add(new StringContent("{\"page\": 1, \"x\": 10.5, \"y\": 10.5, \"width\": 10.5, \"height\": 10.5}"), "signatureCoordinates");
-                form.Add(new StringContent("false"), "allowDisagreement");
+                form.Add(new StringContent(parametros.FolderId ?? "29225"), "folderId");
+                form.Add(new StringContent(fName), "name");
+                form.Add(new StringContent(parametros.SendNotification ?? "true"), "sendNotification");
+                form.Add(new StringContent(parametros.Signature ?? "SIGNATURE_NOT_NEEDED"), "signatureStatus");
+                form.Add(new StringContent(parametros.SignatureArea ?? "[]"), "signatureCoordinates");
+                form.Add(new StringContent(parametros.AllowDisagrement ?? "false"), "allowDisagreement");
+
+                //{\"page\": 1, \"x\": 2.5, \"y\": 2.5, \"width\": 2.5, \"height\": 2.5}
+
 
                 // Setting up request headers
                 httpClient.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
@@ -83,9 +86,9 @@ if (config != null)
 
                 // Sending the request
                 var response = await httpClient.PostAsync(url, form);
+                string responseBody = await response.Content.ReadAsStringAsync();
                 if (response.IsSuccessStatusCode)
                 {
-                    string responseBody = await response.Content.ReadAsStringAsync();
 
                     var documentResponse = JsonSerializer.Deserialize<DocumentResponse>(responseBody);
 
@@ -106,6 +109,8 @@ if (config != null)
                 else
                 {
                     Console.WriteLine("Error: " + response.StatusCode);
+                    Console.WriteLine($"Error: {response.StatusCode}");
+                    Console.WriteLine(responseBody);
                 }
 
                 File.WriteAllBytes(pathFile, result);
@@ -113,6 +118,7 @@ if (config != null)
         }
         catch (Exception ex)
         {
+            Console.WriteLine(ex.Message);
             continue;
         }
     }
@@ -121,3 +127,4 @@ if (config != null)
 else {
     Console.WriteLine("No se logro crear la configuración");
 }
+Console.ReadLine();
