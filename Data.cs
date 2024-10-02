@@ -281,6 +281,9 @@ namespace MofRoboReport.Data
 
         [Column("tdc_codtpl")]
         public int TdcCodtpl { get; set; }
+
+        [Column("tdc_uid")]
+        public string? TdcUid { get; set; }
     }
     public class EdpEmpleosDePlanilla
     {
@@ -310,5 +313,7 @@ namespace MofRoboReport.Data
 
         [Column("edp_codtpl")]
         public int EdpCodtpl { get; set; }
+        [Column("edp_uid")]
+        public string? EdpUniqueId { get; set; }
     }
 }
