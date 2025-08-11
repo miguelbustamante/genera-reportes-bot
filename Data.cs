@@ -1,6 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel;
 
 namespace MofRoboReport.Data
 {
@@ -10,6 +11,7 @@ namespace MofRoboReport.Data
         public DbSet<EmpEmpleo> EmpEmpleos { get; set; }
         public DbSet<TdcTrasferenciaDeComprobantes> TdcTrasferenciaDeComprobantes { get; set; }
         public DbSet<EdpEmpleosDePlanilla> EdpEmpleosDePlanillas { get; set; }
+        public DbSet<DehDesprendiblesEnHumand> DehDesprendiblesEnHumands { get; set; }
         public EpaDbContext(DbContextOptions<EpaDbContext> options)
             : base(options)
         {
@@ -169,6 +171,26 @@ namespace MofRoboReport.Data
         public int? Total { get; set; }
         public string? FichaDigital { get; set; }
     }
+    [Table("deh_desprendibles_en_humand", Schema = "mof")]
+    public class DehDesprendiblesEnHumand {
+        [Key]
+        [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
+        [Column("deh_codigo")]
+        public int DehCodigo { get; set; }
+        [Required]
+        [Column("deh_codemp")]
+        public int DehCodemp { get; set; }
+        [Required]
+        [Column("deh_codtpl")]
+        public int DehCodtpl { get; set; }
+        [Required]
+        [Column("deh_codigo_planilla")]
+        public string DehCodigoPlanilla { get; set; } = null!;
+
+        [Column("deh_fecha_grabacion")]
+        public DateTime? DehFechaGrabacion { get; set; }
+    }
+
     [Table("emp_empleos", Schema = "exp")]
     public class EmpEmpleo
     {

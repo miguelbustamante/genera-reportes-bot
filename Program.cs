@@ -7,6 +7,7 @@ using Microsoft.Reporting.NETCore;
 using MofRoboReport;
 using MofRoboReport.Data;
 using MofRoboReport.Models;
+using MofRoboReport.Repositories;
 using System.Net.Http.Headers;
 using System.Text;
 using System.Text.Json;
@@ -130,6 +131,8 @@ try
                                 TdcMes = exp.EdpMes,
                                 TdcUid = exp.EdpUniqueId
                             });
+
+                            
                         }
                     }
                     else
@@ -140,6 +143,31 @@ try
                         logger.LogError("Error: " + response.StatusCode);
                         logger.LogError(responseBody);
                     }
+
+                    try
+                    {
+                        var usr = userList.FirstOrDefault();
+
+                        if (usr != null)
+                        {
+                            var item = new DehDesprendiblesEnHumand
+                            {
+                                DehCodemp = exp.EdpCodemp,
+                                DehCodtpl = exp.EdpCodtpl,
+                                DehCodigoPlanilla = usr.RpeCodpla ?? "SinPlanilla",
+                                DehFechaGrabacion = DateTime.Now
+                            };
+
+                            await dbContext.DehDesprendiblesEnHumands.AddAsync(item);
+                            await dbContext.SaveChangesAsync();
+                        }
+                   
+                    }
+                    catch (Exception rex)
+                    {
+                        logger.LogError("Error: " + rex.Message);
+                    }
+
 
                     File.WriteAllBytes(pathFile, result);
                 }
