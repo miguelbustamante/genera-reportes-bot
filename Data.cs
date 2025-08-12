@@ -12,6 +12,7 @@ namespace MofRoboReport.Data
         public DbSet<TdcTrasferenciaDeComprobantes> TdcTrasferenciaDeComprobantes { get; set; }
         public DbSet<EdpEmpleosDePlanilla> EdpEmpleosDePlanillas { get; set; }
         public DbSet<DehDesprendiblesEnHumand> DehDesprendiblesEnHumands { get; set; }
+        public DbSet<DatosDecimo> DatosDecimo { get; set; }
         public EpaDbContext(DbContextOptions<EpaDbContext> options)
             : base(options)
         {
@@ -25,6 +26,28 @@ namespace MofRoboReport.Data
                 entity.ToView("edp_empleos_de_planilla", "mof");
             });
 
+            modelBuilder.Entity<DatosDecimo>(entity =>
+            {
+                entity.HasNoKey();
+
+                entity.ToView("datos_decimo", "pa");
+
+                entity.Property(e => e.AcuCodexpAlternativo).HasColumnName("acu_codexp_alternativo");
+                entity.Property(e => e.AcuFechaFin).HasColumnName("acu_fecha_fin");
+                entity.Property(e => e.AcuFechaIni).HasColumnName("acu_fecha_ini");
+                entity.Property(e => e.AcuMesAno).HasColumnName("acu_mes_ano");
+                entity.Property(e => e.AcuNombre).HasColumnName("acu_nombre");
+                entity.Property(e => e.AcuTipo).HasColumnName("acu_tipo");
+                entity.Property(e => e.AcuValor).HasColumnName("acu_valor");
+                entity.Property(e => e.AcuCodcia).HasColumnName("acu_codcia");
+                entity.Property(e => e.AcuCodemp).HasColumnName("acu_codemp");
+                entity.Property(e => e.AcuCodppl).HasColumnName("acu_codppl");
+                entity.Property(e => e.AcuCodtpl).HasColumnName("acu_codtpl");
+                entity.Property(e => e.AcuCoduni).HasColumnName("acu_coduni");
+                entity.Property(e => e.AcuAnio).HasColumnName("acu_anio");
+                entity.Property(e => e.AcuMes).HasColumnName("acu_mes");
+
+            });
             modelBuilder.Entity<DatosComprobantePago>(entity =>
             {
                 entity.HasNoKey();
@@ -170,6 +193,23 @@ namespace MofRoboReport.Data
         public decimal? RpeSalario { get; set; }
         public int? Total { get; set; }
         public string? FichaDigital { get; set; }
+    }
+    public class DatosDecimo {
+        public int AcuCodcia { get; set; }
+        public int AcuCodtpl { get; set; }
+        public int AcuCodppl { get; set; }
+        public int AcuCoduni { get; set; }
+        public int AcuCodemp { get; set; }
+        public string? AcuNombre { get; set; }
+        public DateTime? AcuFechaIni { get; set; }
+        public DateTime? AcuFechaFin { get; set; }
+        public int AcuMes { get; set; }
+        public int AcuAnio { get; set; }
+        public decimal AcuValor { get; set; }
+        public string? AcuTipo { get; set; }
+        public string? AcuCodexpAlternativo { get; set; }
+        public string? AcuMesAno { get; set; }
+
     }
     [Table("deh_desprendibles_en_humand", Schema = "mof")]
     public class DehDesprendiblesEnHumand {
